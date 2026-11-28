@@ -4,52 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ayam Mbawang POS</title>
-<meta name="theme-color" content="#e8590c">
+<meta name="theme-color" content="#0B132B">
 <style>
-html,body{margin:0;height:100%;background:#7a2a06}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
-#boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .5s;z-index:2;font-family:system-ui,sans-serif;background:radial-gradient(circle at 20% 10%,#ff9a3c,#e8590c 45%,#7a2a06)}
-#boot.off{opacity:0;pointer-events:none}
-#boot .am-card{background:transparent;box-shadow:none;max-width:340px}
-#boot .am-title{color:#fff}#boot .am-sub,#boot .am-sup{color:#ffe1c2}
-:root{--am-o:#ff7a18;--am-y:#ffc933;--am-d:#1c1410}
+html,body{margin:0;height:100%;background:#0B132B}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0B132B}
 
-.am-card{width:100%;max-width:400px;background:rgba(255,255,255,.96);border-radius:28px;padding:22px 28px;
-  box-shadow:0 30px 70px rgba(0,0,0,.4);}
-.am-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin:12px 0 5px}
-.am-card input{width:100%;padding:12px 14px;border:2px solid #f3e7da;background:#fffaf3;border-radius:14px;font-weight:600;outline:none}
-.am-card input:focus{border-color:var(--am-o)}
-.am-title{text-align:center;font-size:28px;font-weight:900;color:var(--am-d);margin-top:-4px}
-.am-sub{text-align:center;color:#9a8b7d;font-size:13px;margin-bottom:6px}
-.am-btn{width:100%;margin-top:18px;padding:14px;border-radius:14px;font-weight:800;color:#fff;
-  background:linear-gradient(90deg,#ff7a18,#e8590c);box-shadow:0 10px 24px rgba(232,89,12,.4);transition:transform .1s}
-.am-btn:active{transform:scale(.97)}
-.am-sup{text-align:center;font-size:11px;color:#a89888;margin-top:14px}
-.am-fry{display:block;width:240px;margin:0 auto;overflow:visible}
-.am-fry .am-ck{transform-box:fill-box;transform-origin:center}
-.am-in{transform-box:fill-box;transform-origin:center;animation:amBob 1.1s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes amBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(var(--r))}50%{transform:translateY(1px) rotate(0)}75%{transform:translateY(-4px) rotate(calc(var(--r)*-1))}}
-.am-bub circle{fill:#fff4b0;opacity:0;animation:amBub 1.2s ease-in infinite}
-.am-bub circle:nth-child(2){animation-delay:.3s}.am-bub circle:nth-child(3){animation-delay:.6s}
-.am-bub circle:nth-child(4){animation-delay:.9s}.am-bub circle:nth-child(5){animation-delay:.15s}
-@keyframes amBub{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
-.am-steam path{stroke-opacity:0;animation:amSteam 2.2s ease-out infinite}
-@keyframes amSteam{0%{stroke-opacity:0;transform:translateY(8px)}40%{stroke-opacity:.7}100%{stroke-opacity:0;transform:translateY(-14px)}}
-.am-flames{transform-box:fill-box;transform-origin:bottom;animation:amFlame .35s ease-in-out infinite alternate}
-@keyframes amFlame{from{transform:scaleY(.85)}to{transform:scaleY(1.12)}}
-
-@keyframes popIn{from{opacity:0}to{opacity:1}}
+/* ===== SPLASH (sama persis dengan splash di dalam aplikasi) ===== */
+#boot{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:linear-gradient(160deg,#0B132B 0%,#1C2541 55%,#3A506B 135%);transition:opacity .45s ease,visibility .45s}
+#boot.off{opacity:0;visibility:hidden}
+.ms-stage{position:relative;width:240px;height:210px}
+.ms-drop{position:absolute;left:50%;top:0;z-index:3;animation:msDrop .45s cubic-bezier(.4,0,.8,.6) forwards}
+.ms-chicken{font-size:86px;line-height:1;display:block;animation:msFry 1.1s .45s ease-in-out infinite alternate;filter:grayscale(.7) brightness(1.5)}
+.ms-pan{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:210px;height:58px;background:#1f2937;border-radius:0 0 105px 105px;z-index:2;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.ms-pan::after{content:"";position:absolute;right:-70px;top:6px;width:75px;height:12px;background:#111827;border-radius:6px}
+.ms-oil{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);width:196px;height:26px;background:radial-gradient(ellipse at center,#fde047,#f59e0b);border-radius:50%;z-index:1;animation:msBoil .35s ease-in-out infinite alternate}
+.ms-b{position:absolute;bottom:60px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85);z-index:4;opacity:0;animation:msBubble 1s ease-out infinite}
+.ms-steam{position:absolute;bottom:90px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.4);z-index:0;opacity:0;animation:msSteam 1.8s ease-out infinite}
+.ms-title{margin-top:10px;font-weight:900;font-size:30px;color:#fff;letter-spacing:.5px;text-shadow:0 3px 10px rgba(0,0,0,.3);text-align:center}
+.ms-by{font-size:12px;color:#5BC0BE;font-weight:600;margin-top:2px;text-align:center}
+.ms-label{margin-top:14px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.18);padding:5px 14px;border-radius:999px}
+@keyframes msDrop{from{transform:translate(-50%,-150px) rotate(-35deg);opacity:0}to{transform:translate(-50%,34px) rotate(0);opacity:1}}
+@keyframes msFry{0%{filter:grayscale(.7) brightness(1.5);transform:rotate(-5deg)}100%{filter:grayscale(0) sepia(.45) saturate(1.7) brightness(.95);transform:rotate(5deg)}}
+@keyframes msBoil{from{transform:translateX(-50%) scaleY(1)}to{transform:translateX(-50%) scaleY(1.12)}}
+@keyframes msBubble{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-55px) scale(1.2);opacity:0}}
+@keyframes msSteam{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.8}100%{transform:translateY(-90px) scale(1.8);opacity:0}}
 </style>
 </head>
 <body>
-<div id="boot"><div class="am-card"><svg viewBox="0 0 260 170" class="am-fry" aria-hidden="true"><g class="am-flames"><path d="M70 140q6-22 12 0q6-18 12 0q6-24 12 0q6-18 12 0q6-22 12 0q6-18 12 0q6-22 12 0z" fill="#ff7a18"/><path d="M82 140q4-12 8 0q4-14 8 0q4-12 8 0q4-14 8 0q4-12 8 0z" fill="#ffd23f"/></g><path d="M60 96h140v14a38 30 0 0 1-38 30H98a38 30 0 0 1-38-30z" fill="#2b2b33"/><rect x="196" y="98" width="58" height="9" rx="4.5" fill="#43434d"/><ellipse cx="130" cy="96" rx="70" ry="13" fill="#f2a900"/><ellipse cx="130" cy="96" rx="64" ry="9" fill="#ffc933"/><g class="am-ck" style="--d:0s;--r:-8deg" transform="translate(100 88)"><g class="am-in"><ellipse rx="25" ry="15" fill="#c8701a"/><ellipse cx="-5" cy="-4" rx="14" ry="6" fill="#e69a3a"/><rect x="20" y="-3" width="18" height="6" rx="3" fill="#fff4dc"/><circle cx="39" cy="-4" r="4" fill="#fff4dc"/><circle cx="39" cy="4" r="4" fill="#fff4dc"/></g></g><g class="am-ck" style="--d:.5s;--r:10deg" transform="translate(150 90)"><g class="am-in"><ellipse rx="22" ry="14" fill="#b95f12"/><ellipse cx="4" cy="-4" rx="12" ry="5" fill="#dd8b2c"/><rect x="-38" y="-3" width="18" height="6" rx="3" fill="#fff4dc"/><circle cx="-39" cy="-4" r="4" fill="#fff4dc"/><circle cx="-39" cy="4" r="4" fill="#fff4dc"/></g></g><g class="am-bub"><circle cx="85" cy="94" r="3"/><circle cx="125" cy="97" r="2.5"/><circle cx="168" cy="94" r="3.5"/><circle cx="188" cy="97" r="2"/><circle cx="112" cy="92" r="2"/></g><g class="am-steam" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"><path d="M95 62q-9-10 0-20q9-10 0-20"/><path d="M130 58q-9-10 0-20q9-10 0-20" style="animation-delay:.6s"/><path d="M165 62q-9-10 0-20q9-10 0-20" style="animation-delay:1.2s"/></g></svg><h1 class="am-title">Ayam Mbawang</h1><p class="am-sub">Sedang menggoreng aplikasi...</p><div class="am-sup">Support by <b>haza.rahmanu</b></div></div></div>
-<!-- GANTI dengan URL Web App Apps Script Anda (berakhiran /exec) -->
+
+<div id="boot">
+  <div class="ms-stage">
+    <span class="ms-steam" style="left:80px;animation-delay:.45s"></span>
+    <span class="ms-steam" style="left:112px;animation-delay:.7s"></span>
+    <span class="ms-steam" style="left:144px;animation-delay:.95s"></span>
+    <div class="ms-drop"><span class="ms-chicken">🍗</span></div>
+    <div class="ms-oil"></div>
+    <span class="ms-b" style="left:50px;animation-delay:.45s"></span>
+    <span class="ms-b" style="left:75px;animation-delay:.53s"></span>
+    <span class="ms-b" style="left:100px;animation-delay:.61s"></span>
+    <span class="ms-b" style="left:125px;animation-delay:.69s"></span>
+    <span class="ms-b" style="left:150px;animation-delay:.77s"></span>
+    <span class="ms-b" style="left:170px;animation-delay:.85s"></span>
+    <div class="ms-pan"></div>
+  </div>
+  <div class="ms-title">Ayam Mbawang</div>
+  <div class="ms-by">by haza.rahmanu</div>
+  <div class="ms-label">🔥 Lagi digoreng...</div>
+</div>
+
+<!-- URL Web App Apps Script (berakhiran /exec) -->
 <iframe id="app" allow="geolocation; camera; clipboard-write; fullscreen"
   src="https://script.google.com/macros/s/AKfycbxjQ_y-ITthC7sFO66TMA6mQ6TQd521tQtTemt8ewwKlioaIbK8d5j9iWR_1oc9t9eagw/exec"></iframe>
+
 <script>
-document.getElementById('app').addEventListener('load',function(){
-  setTimeout(function(){document.getElementById('boot').classList.add('off');},2500);
-});
+(function(){
+  var boot=document.getElementById('boot'),done=false;
+  function hide(){
+    if(done)return;done=true;
+    boot.classList.add('off');
+    setTimeout(function(){if(boot.parentNode)boot.parentNode.removeChild(boot);},600);
+  }
+  document.getElementById('app').addEventListener('load',function(){setTimeout(hide,400);});
+  boot.addEventListener('click',hide);          // ketuk untuk melewati
+  setTimeout(hide,12000);                       // pengaman jika load terlalu lama
+})();
 </script>
 </body>
 </html>
